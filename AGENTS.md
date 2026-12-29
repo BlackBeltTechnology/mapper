@@ -72,7 +72,7 @@ mapper/
 ### Core Technologies
 - **Java 21** — language target and compiler version
 - **SLF4J 2.0.16** — logging facade (with Logback 1.5.12 for tests)
-- **Lombok 1.18.34** — `@Slf4j`, `@Getter`, boilerplate reduction
+- **Lombok 1.18.48** — `@Slf4j`, `@Getter`, boilerplate reduction
 - **OSGi Core 6.0 / DS 1.3** — service component annotations and dynamic binding
 - **Apache Karaf 4.4.7** — OSGi container for deployment
 - **Joda-Time 2.11.2** — legacy date/time support (optional module)
@@ -80,10 +80,10 @@ mapper/
 ### Build & Quality
 - **Maven 3.9.4** with Maven Wrapper and Flatten Plugin (CI-friendly `${revision}` versioning)
 - **JUnit 5.9.1** — unit testing framework
-- **Mockito 4.8.0** — mocking framework
+- **Mockito 5.25.0** — mocking framework
 - **Hamcrest 2.2** — matcher library for assertions
 - **Pax Exam 4.13.5** — OSGi integration testing in Karaf container
-- **JaCoCo 0.8.12** — code coverage
+- **JaCoCo 0.8.16** — code coverage
 - **SonarQube** (sonar-maven-plugin 3.9.1.2184) — code quality metrics
 - **Felix Maven Bundle Plugin 5.1.8** — OSGi bundle packaging
 
