@@ -24,7 +24,6 @@ import hu.blackbelt.mapper.api.Coercer;
 import hu.blackbelt.mapper.api.Converter;
 import org.joda.time.LocalDate;
 import org.junit.Assert;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.ops4j.pax.exam.Configuration;
@@ -50,7 +49,6 @@ import static org.ops4j.pax.exam.cm.ConfigurationAdminOptions.newConfiguration;
 import static org.ops4j.pax.exam.karaf.options.KarafDistributionOption.*;
 
 @RunWith(PaxExam.class)
-@Ignore
 @ExamReactorStrategy(PerClass.class)
 public class CoercerServiceTest {
 
@@ -64,8 +62,10 @@ public class CoercerServiceTest {
         return combine(karafConfig(this.getClass()),
                 features(mapperFeature(), MAPPER_OSGI, MAPPER_JODA_TIME)
 
-                , newConfiguration("hu.blackbelt.mapper.osgi.ExtendableCoercerService")
-                        .put("alias", COERCER_ALIAS).asOption()
+                // The feature creates this configuration too. Set it in etc before the start, otherwise
+                // fileinstall may overwrite it with the file of the feature, which has no alias.
+                , editConfigurationFilePut("etc/hu.blackbelt.mapper.osgi.ExtendableCoercerService.cfg",
+                        "alias", COERCER_ALIAS)
 
                 , newConfiguration("hu.blackbelt.mapper.jodatime.LocalDateToStringConverter")
                         .put("from", "org.joda.time.LocalDate")
