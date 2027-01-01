@@ -24,4 +24,4 @@ All generated features SHALL pass the Karaf feature verification phase to ensure
 #### Scenario: Feature verification
 - **GIVEN** generated feature descriptors
 - **WHEN** the Maven verify phase runs
-- **THEN** all features resolve successfully against Karaf 4.4.7 framework
+- **THEN** all features resolve successfully against Karaf 4.5.1 framework

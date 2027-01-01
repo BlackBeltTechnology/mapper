@@ -145,7 +145,7 @@ graph LR
         Lombok[Lombok 1.18]
         OSGiCore[OSGi Core 6.0]
         OSGiDS[OSGi DS 1.3]
-        Karaf[Karaf 4.4.7]
+        Karaf[Karaf 4.5.1]
         JodaTime[Joda-Time 2.11]
     end
     subgraph Mapper

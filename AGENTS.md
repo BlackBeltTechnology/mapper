@@ -64,7 +64,7 @@ mapper/
 
 | Module | Type | Purpose |
 |--------|------|---------|
-| `mapper-itest/` | Integration Tests | Pax Exam tests running in a Karaf 4.4.7 container |
+| `mapper-itest/` | Integration Tests | Pax Exam tests running in a Karaf 4.5.1 container |
 | `mapper-reports/` | Reports | Aggregates JaCoCo code coverage across all modules |
 
 ## Technology Stack
@@ -74,7 +74,7 @@ mapper/
 - **SLF4J 2.0.16** — logging facade (with Logback 1.5.12 for tests)
 - **Lombok 1.18.48** — `@Slf4j`, `@Getter`, boilerplate reduction
 - **OSGi Core 6.0 / DS 1.3** — service component annotations and dynamic binding
-- **Apache Karaf 4.4.7** — OSGi container for deployment
+- **Apache Karaf 4.5.1** — OSGi container for deployment
 - **Joda-Time 2.11.2** — legacy date/time support (optional module)
 
 ### Build & Quality
