@@ -1,6 +1,6 @@
 # AGENTS.md — `mapper-impl/src/main/java/hu/blackbelt/mapper/impl/numeric`
 
-Converters between numeric types (`String` to `BigDecimal`, `BigInteger`, `Byte`, `Character`, `Double`, `Float`, `Integer`, `Long`, `Short`) and `Date` to `Long`. Each class is a `Converter` with fixed source and target types.
+Converters from `String` to `BigDecimal`, `BigInteger`, `Byte`, `Character`, `Double`, `Float`, `Integer`, `Long` and `Short`, and from `Date` to `Long`. Each class is a `Converter` with fixed source and target types.
 
 | File | Purpose |
 | --- | --- |

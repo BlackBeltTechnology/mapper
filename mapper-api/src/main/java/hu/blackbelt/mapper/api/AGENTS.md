@@ -5,9 +5,9 @@ Public API of the mapper: interfaces for coercion, converter registration and st
 | File | Purpose |
 | --- | --- |
 | `Coercer.java` | Interface `Coercer` with `coerce(S sourceValue, Class<T> targetClass)` and `coerce(S sourceValue, String targetClassName)`. The javadoc does not say what happens when no conversion exists. |
-| `CoercerFactory.java` | Interface `CoercerFactory` with `getCoercerInstance()` and `getExtendableCoercerInstance()`. Javadoc typo "Corercer". No lifecycle or instance-reuse contract is documented. |
-| `Converter.java` | Interface `Converter<S, T>` extends `Function<S, T>`: `getSourceType()`, `getTargetType()` and `apply(S)`. The type tokens are supplied by implementors and are not tied to `apply` by the interface. |
-| `ConverterException.java` | Unchecked `RuntimeException` for unsupported or invalid conversions. Constructors `(String)` and `(String, Throwable)`. |
+| `CoercerFactory.java` | Interface `CoercerFactory` with `getCoercerInstance()` and `getExtendableCoercerInstance()`. The class javadoc says it gives a new coercer instance (typo "Corercer"). No other lifecycle contract is documented. |
+| `Converter.java` | Interface `Converter<S, T>` extends `Function<S, T>`: `getSourceType()` returns `Class<S>`, `getTargetType()` returns `Class<T>`, and `apply(S)` returns `T`. Implementors supply the type tokens. |
+| `ConverterException.java` | Unchecked `RuntimeException`; the javadoc says it is thrown on unsupported/invalid conversions. Constructors `(String)` and `(String, Throwable)`. `mapper-impl` does not use it for every failure: a missing converter gives a different exception. |
 | `ConverterFactory.java` | Interface `ConverterFactory` extends `ConverterRegistry`: `getConvertersFrom`, `getConvertersTo` (Class and String overloads) and `getConverters`, each returning raw `Collection<Converter>`. |
 | `ConverterRegistry.java` | Interface `ConverterRegistry` with `registerConverter` and `unregisterConverter` for `Converter<S, T>`. The file does not state what a duplicate registration does. |
 | `ExtendableCoercer.java` | Interface `ExtendableCoercer` extends `Coercer` with `getConverterFactory()`, which returns the `ConverterFactory` that supplies converters. Javadoc has a missing space in "a{@link". |
